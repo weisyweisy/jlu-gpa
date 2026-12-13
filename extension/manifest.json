@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "JLU GPA · 培养方案导入助手",
+  "version": "1.0.0",
+  "description": "在吉大教务系统的指导计划或已选课明细页，手动提取当前页面显示的课程名和学分，发送到已打开的 JLU GPA 试算页。",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_title": "提取当前页课程" },
+  "content_scripts": [{
+    "matches": ["https://weisyweisy.github.io/jlu-gpa/*"],
+    "js": ["receive.js"]
+  }]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f38">
+<title>吉大绩点计算器 · JLU GPA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23126551'/%3E%3Cpath fill='%23d9f89b' d='M5 25L16 8l4 7 4-6 8 16z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./gpa.js"></script><script defer src="./extension/parse.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 11h20"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4c5-5 11 5 16 0v11c-5 5-11-5-16 0"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="remove" viewBox="0 0 24 24"><path d="M3 6h18m-13 0V3h8v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#125644"/><path fill="#c2eb8a" d="M5 28 17 9l5 8 4-6 9 17z"/><path fill="#fff" d="m5 28 12-19 3 5-9 14z"/></svg>吉大绩点计算器</div>
+<div class="actions"><button id="rules"><svg><use href="#book"/></svg>换算规则</button><button id="manage"><svg><use href="#folder"/></svg>数据</button></div></nav></header>
+<main>
+<section class="hero">
+<svg class="scene" viewBox="0 0 690 242" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="1" y2=".1"><stop stop-color="#103f38"/><stop offset="1" stop-color="#286456"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffeba8"/><stop offset="1" stop-color="#ffad71"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#103f38"/><stop offset=".64" stop-color="#103f38" stop-opacity="0"/></linearGradient>
+<pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v8" stroke="#d5f4cc" opacity=".23" stroke-width="2"/></pattern>
+<path id="pine" d="M0 0-4 13h2l-5 10h3l-6 11h8v6h4v-6h8L4 23h3L2 13h2z"/>
+</defs>
+<rect width="690" height="242" fill="url(#sky)"/>
+<g stroke="#b0e2bf" opacity=".24" fill="none"><circle cx="496" cy="117" r="86"/><circle cx="496" cy="117" r="115"/><circle cx="496" cy="117" r="146"/></g>
+<circle cx="496" cy="117" r="65" fill="url(#sun)"/>
+<path d="M170 190 325 87 360 110 396 92 510 168 610 84 665 116 700 105V244H170Z" fill="#84bba1"/>
+<path d="M173 200 325 87l-35 60 63-21-9 34 52-68-14 55 80 45 148-108-18 37 27-5-63 76Z" fill="#589782"/>
+<path d="m280 208 147-117 32 27 21-17 62 55 34-17 120 55v50H280Z" fill="#c8e6b1"/>
+<path d="m302 213 125-122-20 41 16-4 4 14 32-24-15 33 36-50-6 34 15-2 53 23 65 63Z" fill="#66aa87"/>
+<path d="m262 235 165-144-33 69 8-4-16 53z" fill="url(#lines)"/>
+<path d="M0 184 119 142 172 158 251 122 342 172 368 168 464 213 585 133 690 99V243H0Z" fill="#337d67"/>
+<path d="M120 216 243 169 294 182 366 158 500 211 612 152 690 150V243H0Z" fill="#205b50"/>
+<path d="M110 242Q245 171 369 206T690 157V244Z" fill="#0b342f"/>
+<g fill="#0b342f"><use href="#pine" transform="translate(540 182) scale(.8)"/><use href="#pine" transform="translate(558 165) scale(1.2)"/><use href="#pine" transform="translate(580 173) scale(.9)"/><use href="#pine" transform="translate(616 135) scale(1.7)"/><use href="#pine" transform="translate(650 112) scale(2)"/><use href="#pine" transform="translate(678 126) scale(1.4)"/></g>
+<path d="M140 105Q213 52 267 80C342 126 346 18 293 42S361 85 394 39" fill="none" stroke="#e0f4c6" stroke-dasharray="4 6"/>
+<path d="M381 36l42-11-17 31-6-12z" fill="#fff9dc"/><path d="m423 25-23 19-3 9-2-12" fill="#92caaa"/>
+<g stroke="#fff9dc" fill="none" stroke-width="1.8"><path d="M560 40q7-2 11 4 1-7 8-9m10 22q6-1 9 4 1-6 7-8"/></g>
+<rect width="690" height="242" fill="url(#fade)"/>
+</svg>
+<div class="reading"><h1>学期 GPA <span id="demo">示例数据</span></h1>
+<div class="number"><strong id="avg">—</strong> / 4.00</div>
+<div id="status" aria-live="polite"></div></div>
+<div class="metrics"><div>计入学分<b id="credits"></b></div><div>计入课程<b id="count"></b></div><div>目标 GPA<b id="goal"></b></div></div>
+</section>
+<div class="layout">
+<section class="card list"><div class="heading"><h2>课程明细</h2><div class="actions"><button id="importPlan"><svg><use href="#book"/></svg>导入培养方案</button><button class="primary" id="add"><svg><use href="#plus"/></svg>添加课程</button></div></div>
+<div class="row labels"><span>计入</span><span>课程名称</span><span>学分</span><span>成绩</span><span>绩点</span><span>权重</span></div>
+<div id="courses"></div>
+<div class="foot"><span id="notice"></span><button id="undo" hidden>撤销删除</button></div>
+</section>
+<aside>
+<section class="card planner"><h2><svg><use href="#flag"/></svg>目标反推</h2>
+<div class="pair"><label for="target">目标学期 GPA</label><input type="number" id="target" step=".01" min="0" max="4" required></div>
+<input type="range" min="0" max="4" step=".01" id="slider" aria-label="目标学期 GPA 滑块">
+<label for="chosen">想调整哪门课？</label><select id="chosen"></select>
+<div class="answer" aria-live="polite"><div id="ask"></div><b id="answer"></b><div id="explain"></div></div>
+<small>固定其他已计入课程，只改变所选课程的成绩。</small>
+</section>
+<section class="card history"><h2><svg><use href="#layers"/></svg>累计 GPA</h2>
+<div class="historyInputs"><label>以往总学分<input id="past" type="number" min="0" max="9999" step=".01" placeholder="0"></label><label>以往 GPA<input id="old" type="number" min="0" max="4" step=".0001" placeholder="0.0000"></label></div>
+<div class="pair">合并后 <b id="cum">—</b></div><small>历史学分不包括本次已录入的课程。</small></section>
+</aside></div>
+<footer><span id="save"></span><span>非官方试算 · 2026 连续绩点制　<a href="https://github.com/weisyweisy/jlu-gpa" rel="noopener noreferrer" target="_blank">GitHub ↗</a></span></footer>
+</main>
+<dialog id="help"><div class="heading"><h2>2026 版连续绩点换算</h2><button data-close aria-label="关闭">×</button></div>
+<p>请填写课程总评，满分 100 分。等级制课程可切换到「绩点」，直接输入教务系统认定的数值。</p>
+<div class="answer"><div class="pair">低于 60 分 <strong>0.0</strong></div><div class="pair">60 至 89 分 <strong>（总评 − 50）÷ 10</strong></div><div class="pair">90 至 100 分 <strong>4.0</strong></div></div>
+<p>GPA = Σ（学分 × 绩点）÷ Σ学分</p>
+<p>89 分对应 3.9，90 分及以上均为 4.0。勾选的 0 分成绩会计入分母。未勾选、成绩或学分留空及无效输入暂不计算。</p>
+<p>达标判断使用未舍入数值。反推百分制总评时，最低按 60 分及格计算。目标课程即使尚未填分，也会在反推时计入学分。</p><small>本工具按吉林大学 2026 版换算表试算，具体计入范围以学校规定为准。</small></dialog>
+<dialog id="data"><div class="heading"><h2>管理数据</h2><button data-close aria-label="关闭">×</button></div>
+<p>成绩保存在当前浏览器。备份为明文文件，换设备前可以先导出。请勿把个人备份上传到公开仓库。</p>
+<div class="options"><button id="export">导出 JSON 备份</button><button id="import">导入 JSON 备份</button><button id="reset">恢复示例</button><button id="clear">清空课程和历史数据</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="feedback" role="status"></p></dialog>
+<dialog id="plan">
+<div class="heading"><h2>从吉大教务系统导入</h2><button data-close aria-label="关闭">×</button></div>
+<div id="guide">
+<p><strong>1　打开学校官网，完成登录</strong></p>
+<a class="portal" href="https://iedu.jlu.edu.cn/jwapp/sys/xsfacx/*default/index.do?EMAP_LANG=zh#/ckgrpyfa" target="_blank" rel="noopener noreferrer">打开个人培养方案 ↗</a>
+<p>进入「查看指导计划」→ 选择学年和学期 → 展开课程。账号和验证码只在学校官网填写。</p>
+<p><strong>2　导入当前学期</strong></p>
+<p>复制包含课程名、学分和学时的课程列表，粘贴在下方。也可粘贴「学业完成查询」中带“已选课”的课程明细，或每行输入“课程名 学分”。</p>
+<textarea id="paste" rows="4" maxlength="300000" autocomplete="off" spellcheck="false" aria-label="课程列表" placeholder="微积分 4.5&#10;大学英语 2"></textarea>
+<button class="primary" id="parse">识别课程并预览</button>
+<details><summary>Chrome / Edge 电脑端也可用导入助手</summary>
+<p>下载并解压<a href="https://github.com/weisyweisy/jlu-gpa/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">项目源码</a>。在浏览器扩展管理页开启开发者模式，选择「加载已解压的扩展程序」，选中其中的 extension 文件夹。</p>
+<p>刷新此页面并保持打开。在同一窗口登录教务系统，打开学期课程列表。点击扩展图标，核对课程后点击发送，回到此处确认导入。助手仅支持本项目的 GitHub Pages 地址。</p></details>
+<small>原始文本不会保存。请勿粘贴密码或验证码。</small>
+</div>
+<div id="preview" hidden>
+<p>指导计划可能包含备选课。请对照实际课表，核对英语分级、选修课和跨学期课程。相同名称和学分的课程只保留一条。</p>
+<div class="pair"><label><input id="all" type="checkbox"> 全选</label><span id="picked"></span></div>
+<div id="picks"></div><label><input type="checkbox" id="replace"> 替换当前课程（不勾选则追加）</label>
+<div class="heading"><button id="back">返回</button><button class="primary" id="apply">确认导入</button></div></div>
+<p role="status" id="tip"></p></dialog></body></html>
